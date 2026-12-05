@@ -8,6 +8,8 @@ import {
   resetDemoData,
 } from "./demo.js";
 
+const BASE_URL = import.meta.env.BASE_URL;
+
 export default function DemoBanner({ context = "guest" }) {
   if (!DEMO_MODE) return null;
   return (
@@ -21,9 +23,9 @@ export default function DemoBanner({ context = "guest" }) {
       </p>
       <span className="demo-banner-actions">
         {context === "guest" ? (
-          <a href="/admin.html">Panel admin</a>
+          <a href={`${BASE_URL}admin.html`}>Panel admin</a>
         ) : (
-          <a href="/">Lihat situs</a>
+          <a href={BASE_URL}>Lihat situs</a>
         )}
         <button type="button" onClick={resetDemoData}>
           Reset data

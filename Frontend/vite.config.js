@@ -2,7 +2,10 @@ import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
 import { fileURLToPath } from "node:url";
 
-export default defineConfig({
+export default defineConfig(({ command, mode }) => ({
+  // Build demo dipakai untuk GitHub Pages (path project), jadi aset memakai
+  // path relatif agar berjalan di domain maupun subfolder mana pun.
+  base: command === "build" && mode === "demo" ? "./" : "/",
   plugins: [react()],
   server: {
     proxy: {
@@ -18,4 +21,4 @@ export default defineConfig({
       },
     },
   },
-});
+}));

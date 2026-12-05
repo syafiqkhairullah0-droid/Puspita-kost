@@ -26,6 +26,7 @@ import GuestPanel from "./guest.jsx";
 import AccountPanel from "./account.jsx";
 import DemoBanner from "./demo-banner.jsx";
 const API_URL = import.meta.env.VITE_API_URL || "/api";
+const BASE_URL = import.meta.env.BASE_URL;
 const resolveImageUrl = (value) =>
   value && value.startsWith("/uploads/") ? `${API_URL}${value}` : value;
 // Foto kamar dari tautan luar (mis. Unsplash) tidak ditampilkan; hanya foto
@@ -973,7 +974,7 @@ function App() {
         <section className="hero">
           <img
             className="hero-photo"
-            src="/hero-puspita-kost.jpg"
+            src={`${BASE_URL}hero-puspita-kost.jpg`}
             alt="Tampak depan bangunan Puspita Kost"
           />
           <div className="hero-shade" />

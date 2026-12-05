@@ -37,6 +37,7 @@ import {
 import "./styles.css";
 
 const API_URL = import.meta.env.VITE_API_URL || "/api";
+const BASE_URL = import.meta.env.BASE_URL;
 const resolveImageUrl = (value) =>
   value && value.startsWith("/uploads/") ? `${API_URL}${value}` : value;
 // Foto kamar dari tautan luar tidak ditampilkan; unggahan pengelola tetap tampil.
@@ -717,7 +718,7 @@ function AdminApp() {
       {adminRestoring ? (
         <>
           <header className="admin-page-header">
-            <a className="brand" href="/" aria-label="Puspita-Kost, halaman utama">
+            <a className="brand" href={BASE_URL} aria-label="Puspita-Kost, halaman utama">
               <span className="brand-mark">
                 <House size={18} strokeWidth={2.2} />
               </span>
@@ -726,7 +727,7 @@ function AdminApp() {
               </span>
             </a>
             <nav className="admin-page-nav">
-              <a className="nav-login" href="/">
+              <a className="nav-login" href={BASE_URL}>
                 <House size={16} /> <span>Lihat situs</span>
               </a>
             </nav>
@@ -758,7 +759,7 @@ function AdminApp() {
       ) : !adminToken ? (
         <>
           <header className="admin-page-header">
-            <a className="brand" href="/" aria-label="Puspita-Kost, halaman utama">
+            <a className="brand" href={BASE_URL} aria-label="Puspita-Kost, halaman utama">
               <span className="brand-mark">
                 <House size={18} strokeWidth={2.2} />
               </span>
@@ -767,7 +768,7 @@ function AdminApp() {
               </span>
             </a>
             <nav className="admin-page-nav">
-              <a className="nav-login" href="/">
+              <a className="nav-login" href={BASE_URL}>
                 <House size={16} /> <span>Lihat situs</span>
               </a>
             </nav>
@@ -867,7 +868,7 @@ function AdminApp() {
           )}
           <aside className={`admin-sidebar ${sidebarOpen ? "is-open" : ""}`}>
             <div className="admin-sidebar-brand">
-              <a className="brand" href="/" aria-label="Puspita-Kost">
+              <a className="brand" href={BASE_URL} aria-label="Puspita-Kost">
                 <span className="brand-mark">
                   <House size={17} strokeWidth={2.2} />
                 </span>
@@ -907,7 +908,7 @@ function AdminApp() {
               })}
             </nav>
             <div className="admin-sidebar-foot">
-              <a className="admin-side-link" href="/">
+              <a className="admin-side-link" href={BASE_URL}>
                 <House size={16} /> Lihat situs
               </a>
               <button
