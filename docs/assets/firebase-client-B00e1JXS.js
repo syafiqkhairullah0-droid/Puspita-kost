@@ -1,4 +1,4 @@
-import{r as a,g as r,a as i,b as t,i as s}from"./index.esm-DJ2bwfMQ.js";import{D as o}from"./styles-IQT6DhTm.js";var p="firebase",n="13.4.0";/**
+import{r as a,g as r,a as i,b as t,i as s}from"./index.esm-DJ2bwfMQ.js";import{D as o}from"./styles-B_p9YWMt.js";var p="firebase",n="13.4.0";/**
  * @license
  * Copyright 2020 Google LLC
  *
